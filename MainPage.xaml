@@ -1,0 +1,378 @@
+﻿<ContentPage
+ xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+ xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+ x:Class="CollectionApp.MainPage"
+ BackgroundColor="#D7D7D7">
+
+    <Grid>
+
+        <Image Source="background.jpg"
+           Aspect="AspectFill"
+           Opacity="0.8"/>
+
+        <Grid ColumnDefinitions="280,360,*"
+          Padding="18">
+
+            <Frame Grid.Column="0"
+               CornerRadius="35"
+               Padding="18"
+               Margin="6"
+               BackgroundColor="#FAFAFA"
+               BorderColor="#3490D9"
+               HasShadow="True"
+               Opacity="0.9">
+
+                <Grid RowDefinitions="Auto,*,Auto">
+
+                    <Button Grid.Row="0"
+                        Text="+"
+                        WidthRequest="55"
+                        HeightRequest="55"
+                        CornerRadius="28"
+                        FontSize="28"
+                        BackgroundColor="#3490D9"
+                        TextColor="Black"
+                        Clicked="AddCollection_Clicked">
+
+                        <Button.Shadow>
+                            <Shadow Brush="#3490D9"
+                        Opacity="0.5"
+                        Radius="10"/>
+                        </Button.Shadow>
+
+                    </Button>
+
+                    <ScrollView Grid.Row="1"
+                    Margin="0,25,0,0"
+                    VerticalScrollBarVisibility="Always">
+
+                        <CollectionView x:Name="CollectionsList"
+                            SelectionMode="Single"
+                            SelectionChanged="CollectionsList_SelectionChanged">
+
+                            <CollectionView.ItemsLayout>
+                                <LinearItemsLayout Orientation="Vertical"
+                                       ItemSpacing="14"/>
+                            </CollectionView.ItemsLayout>
+
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+
+                                    <Frame CornerRadius="28"
+                               Padding="18"
+                               BorderColor="#3490D9"
+                               BackgroundColor="#FCFCFC"
+                               HasShadow="True"
+                                           >
+
+                                        <VerticalStackLayout Spacing="2">
+
+                                            <Label Text="{Binding .}"
+                                                FontSize="20"
+                                                TextColor="#444"/>
+
+                                            <Label Text="Kliknij aby otworzyć"
+                                       FontSize="12"
+                                       TextColor="#999"/>
+
+                                        </VerticalStackLayout>
+
+                                    </Frame>
+
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+
+                        </CollectionView>
+
+                    </ScrollView>
+
+                    <Label Grid.Row="2"
+               Text="Kolekcje"
+               FontSize="30"
+               FontAttributes="Bold"
+               TextColor="#444"
+               HorizontalOptions="Center"
+               Margin="0,15,0,0"/>
+
+                </Grid>
+
+            </Frame>
+            <Frame Grid.Column="1"
+               CornerRadius="35"
+               Padding="18"
+               Margin="6"
+               BackgroundColor="#FAFAFA"
+               BorderColor="#3490D9"
+               HasShadow="True"
+               Opacity="0.9">
+
+                <Grid RowDefinitions="Auto,*">
+
+                    <Grid ColumnDefinitions="Auto,*,Auto">
+
+                        <Button Text="←"
+                            WidthRequest="55"
+                            HeightRequest="55"
+                            CornerRadius="28"
+                            FontSize="22"
+                            BackgroundColor="#3490D9"
+                            TextColor="White"
+                            Clicked="Back_Clicked">
+
+                            <Button.Shadow>
+                                <Shadow Brush="#3490D9"
+                                    Opacity="0.5"
+                                    Radius="10"/>
+                            </Button.Shadow>
+
+                        </Button>
+
+                        <Label x:Name="CollectionTitle"
+                           Grid.Column="1"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"
+                           FontSize="30"
+                           FontAttributes="Bold"
+                           TextColor="#444"/>
+
+                        <Button Grid.Column="2"
+                            Text="+"
+                            WidthRequest="55"
+                            HeightRequest="55"
+                            CornerRadius="28"
+                            FontSize="28"
+                            BackgroundColor="#3490D9"
+                            TextColor="Black"
+                            Clicked="AddItem_Clicked">
+
+                            <Button.Shadow>
+                                <Shadow Brush="#3490D9"
+                                    Opacity="0.5"
+                                    Radius="10"/>
+                            </Button.Shadow>
+
+                        </Button>
+
+                    </Grid>
+
+                    <ScrollView Grid.Row="1"
+                            Margin="0,25,0,0"
+                            VerticalScrollBarVisibility="Always">
+
+                        <CollectionView x:Name="ItemsList"
+                                    SelectionMode="Single"
+                                    SelectionChanged="ItemsList_SelectionChanged">
+
+                            <CollectionView.ItemsLayout>
+                                <LinearItemsLayout Orientation="Vertical"
+                                               ItemSpacing="14"/>
+                            </CollectionView.ItemsLayout>
+
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+
+                                    <Frame CornerRadius="28"
+                                       Padding="14"
+                                       BorderColor="#3490D9"
+                                       BackgroundColor="#FCFCFC"
+                                       HasShadow="True">
+
+                                        <Frame.Triggers>
+
+                                            <DataTrigger TargetType="Frame"
+                                                     Binding="{Binding Status}"
+                                                     Value="sprzedany">
+
+                                                <Setter Property="Opacity"
+                                                    Value="0.45"/>
+
+                                            </DataTrigger>
+
+                                        </Frame.Triggers>
+
+                                        <Grid ColumnDefinitions="80,*,Auto">
+
+                                            <Frame Padding="0"
+                                               CornerRadius="18"
+                                               WidthRequest="70"
+                                               HeightRequest="70"
+                                               IsClippedToBounds="True"
+                                               BorderColor="#3490D9">
+
+                                                <Image Source="{Binding ImagePath}"
+                                                   Aspect="AspectFill"/>
+
+                                            </Frame>
+
+                                            <VerticalStackLayout Grid.Column="1"
+                                                             Padding="12,0"
+                                                             Spacing="2">
+
+                                                <Label Text="{Binding Name}"
+                                                   FontSize="19"
+                                                   TextColor="#444">
+
+                                                    <Label.Triggers>
+
+                                                        <DataTrigger TargetType="Label"
+                                                                 Binding="{Binding Status}"
+                                                                 Value="sprzedany">
+
+                                                            <Setter Property="TextColor"
+                                                                Value="#9A9A9A"/>
+
+                                                        </DataTrigger>
+
+                                                    </Label.Triggers>
+
+                                                </Label>
+
+                                                <HorizontalStackLayout Spacing="10">
+
+                                                    <Label Text="{Binding Status}"
+                                                       FontSize="13"
+                                                       TextColor="#888"/>
+
+                                                    <Label Text="{Binding Price}"
+                                                       FontSize="13"
+                                                       TextColor="#888"/>
+
+                                                </HorizontalStackLayout>
+
+                                            </VerticalStackLayout>
+
+                                            <Label Grid.Column="2"
+                                               Text="{Binding Rating}"
+                                               VerticalOptions="Center"
+                                               FontSize="20"
+                                               TextColor="#3490D9"
+                                               Margin="0,0,10,0"/>
+
+                                        </Grid>
+
+                                    </Frame>
+
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+
+                        </CollectionView>
+
+                    </ScrollView>
+
+                </Grid>
+
+            </Frame>
+
+            <Frame Grid.Column="2"
+               CornerRadius="35"
+               Padding="22"
+               Margin="6"
+               BackgroundColor="#FAFAFA"
+               BorderColor="#3490D9"
+               HasShadow="True"
+               Opacity="0.9">
+
+                <ScrollView VerticalScrollBarVisibility="Always">
+
+                    <VerticalStackLayout Spacing="18">
+
+                        <Grid ColumnDefinitions="Auto,*">
+
+                            <Button Text="←"
+                                WidthRequest="55"
+                                HeightRequest="55"
+                                CornerRadius="28"
+                                FontSize="22"
+                                BackgroundColor="#3490D9"
+                                TextColor="Black"
+                                Clicked="BackToItems_Clicked">
+
+                                <Button.Shadow>
+                                    <Shadow Brush="#3490D9"
+                                        Opacity="0.5"
+                                        Radius="10"/>
+                                </Button.Shadow>
+
+                            </Button>
+
+                            <Label x:Name="DetailTitle"
+                               Grid.Column="1"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"
+                               FontSize="30"
+                               FontAttributes="Bold"
+                               TextColor="#444"/>
+
+                        </Grid>
+
+                        <Frame CornerRadius="28"
+                           Padding="0"
+                           WidthRequest="260"
+                           HeightRequest="260"
+                           BackgroundColor="GhostWhite"
+                           BorderColor="#3490D9"
+                           HorizontalOptions="Center"
+                           IsClippedToBounds="True">
+
+                            <Image x:Name="DetailImage"
+                               Aspect="AspectFill"/>
+
+                        </Frame>
+
+                        <Button Text="Zmień zdjęcie"
+                            HeightRequest="45"
+                            BackgroundColor="#3490D9"
+                            TextColor="Black"
+                            CornerRadius="20"
+                            Clicked="ChangeImage_Clicked"/>
+
+                        <VerticalStackLayout Spacing="6">
+
+                            <Label x:Name="DetailStatus"
+                               FontSize="17"
+                               TextColor="#444"/>
+
+                            <Label x:Name="DetailPrice"
+                               FontSize="17"
+                               TextColor="#444"/>
+
+                            <Label x:Name="DetailRating"
+                               FontSize="17"
+                               TextColor="#444"/>
+
+                        </VerticalStackLayout>
+
+                        <Editor x:Name="DetailComment"
+                            HeightRequest="140"
+                            BackgroundColor="#FFFFFF"
+                            TextColor="#444"
+                            Placeholder="Komentarz..."
+                            AutoSize="TextChanges"/>
+
+                        <Button Text="Edytuj"
+                            HeightRequest="55"
+                            FontSize="18"
+                            BackgroundColor="#3490D9"
+                            TextColor="Black"
+                            CornerRadius="25"
+                            Clicked="EditItem_Clicked">
+
+                            <Button.Shadow>
+                                <Shadow Brush="#3490D9"
+                                    Opacity="0.5"
+                                    Radius="10"/>
+                            </Button.Shadow>
+
+                        </Button>
+
+                    </VerticalStackLayout>
+
+                </ScrollView>
+
+            </Frame>
+
+        </Grid>
+
+    </Grid>
+
+</ContentPage>

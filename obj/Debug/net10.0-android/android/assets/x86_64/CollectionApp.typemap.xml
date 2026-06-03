@@ -1,0 +1,10 @@
+<api type="debug" assembly-name="CollectionApp" mvid="2ccdb880b4ed4c119732dadb3a6e3da4">
+  <java-to-managed>
+    <entry java-name="crc64c3fa091d93b6a21a/MainActivity" managed-name="CollectionApp.MainActivity, CollectionApp" managed-type-token-id="33554441" />
+    <entry java-name="crc64c3fa091d93b6a21a/MainApplication" managed-name="CollectionApp.MainApplication, CollectionApp" managed-type-token-id="33554442" />
+  </java-to-managed>
+  <managed-to-java>
+    <entry java-name="crc64c3fa091d93b6a21a/MainActivity" managed-name="CollectionApp.MainActivity, CollectionApp" managed-type-token-id="33554441" />
+    <entry java-name="crc64c3fa091d93b6a21a/MainApplication" managed-name="CollectionApp.MainApplication, CollectionApp" managed-type-token-id="33554442" />
+  </managed-to-java>
+</api>
